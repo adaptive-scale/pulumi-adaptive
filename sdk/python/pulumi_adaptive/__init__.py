@@ -14,6 +14,7 @@ from .provider import *
 from .resource import *
 from .schedule import *
 from .script import *
+from .service_account_timeout_override import *
 from .sso_sync import *
 from .workspace_settings import *
 from .workspace_user_role import *
@@ -34,6 +35,7 @@ _utilities.register(
    "adaptive:index:Resource": "Resource",
    "adaptive:index:Schedule": "Schedule",
    "adaptive:index:Script": "Script",
+   "adaptive:index:ServiceAccountTimeoutOverride": "ServiceAccountTimeoutOverride",
    "adaptive:index:SsoSync": "SsoSync",
    "adaptive:index:WorkspaceSettings": "WorkspaceSettings",
    "adaptive:index:WorkspaceUserRole": "WorkspaceUserRole"

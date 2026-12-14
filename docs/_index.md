@@ -25,6 +25,7 @@ and other infrastructure. This provider manages that surface declaratively:
 - `adaptive.WorkspaceSettings` — the workspace settings singleton (only fields you set are managed).
 - `adaptive.WorkspaceUserRole` — a local role for an existing workspace member; independent of IdP roles.
 - `adaptive.SsoSync` — the IdP groups included in SSO sync for an SSO provider.
+- `adaptive.ServiceAccountTimeoutOverride` — a timeout override for an existing user or team, on one endpoint or all endpoints.
 
 ## Secret management
 

@@ -28,6 +28,7 @@ Terraform or the Terraform bridge.
 | `adaptive.WorkspaceSettings` | Singleton for Organization > Workspace Settings. Only fields set in the program are managed. |
 | `adaptive.WorkspaceUserRole` | Manages a local role for an existing workspace member. |
 | `adaptive.SsoSync` | Which IdP groups are included in SSO sync for one SSO provider, plus login, auto sync and role sync toggles. |
+| `adaptive.ServiceAccountTimeoutOverride` | A timeout override for an existing workspace user or team, scoped to one endpoint or all endpoints. |
 
 Notification/webhook integrations (e.g. MS Teams workflows) are managed through
 `adaptive.Resource` with the matching `type` (e.g. `msteams_workflow` + `webhookUrl`).
@@ -63,6 +64,35 @@ untouched and unmanaged. An empty persisted selection makes auto sync fall back
 to its legacy behaviour, not stop syncing users. Destroying the resource clears
 the selection and does not delete teams, users or disable login. Requires a backend that exposes the
 `/terraform/workspace/settings` and `/terraform/sso-sync` routes.
+
+### Service account timeout overrides
+
+```python
+adaptive.ServiceAccountTimeoutOverride("extended-timeout",
+    subject_type="team",
+    subject_id="EXISTING_TEAM_ID",
+    endpoint_id="EXISTING_ENDPOINT_ID",
+    timeout="2d",
+    reason="Scheduled maintenance")
+```
+
+Use `subject_type="user"` with a workspace user ID, or `"team"` with a team ID.
+Leave `endpoint_id` unset to apply to all endpoints. Changing the subject or
+endpoint scope replaces the override; changing `timeout`, `reason`, or
+`expires_at` updates it in place. Timeout accepts Go duration syntax (such as
+`90m`) or whole days (`2d`), from `10m` through `365d` inclusive.
+
+Set `expires_at` to a future RFC3339 timestamp, or omit it for no expiry.
+Removing it from the program clears the stored expiry. Expired overrides stay
+readable and importable; renew or clear a past expiry before updating the row.
+Destroy deletes only the managed override, not its subject, endpoint, sibling
+overrides, or workspace defaults. If an override already exists for the same
+subject and scope, import it by its Adaptive override ID rather than creating
+another one.
+
+Requires an Adaptive backend that exposes the service-token CRUD routes under
+`/api/v1/terraform/workspace/account/timeout/overrides` and a workspace-admin
+service token.
 
 ### Data protection (masking)
 
@@ -304,6 +334,7 @@ pulumi import adaptive:index:Group        my-group   <group-id>
 pulumi import adaptive:index:Script       my-script  <script-id>
 pulumi import adaptive:index:Schedule     my-window  <schedule-id>
 pulumi import adaptive:index:DataProtection my-policy <resource-id>
+pulumi import adaptive:index:ServiceAccountTimeoutOverride extended-timeout <override-id>
 ```
 
 (`DataProtection` imports by the protected **resource's** ID — a policy has no
