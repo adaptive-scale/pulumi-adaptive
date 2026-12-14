@@ -45,7 +45,12 @@ func clientFromConfig(ctx context.Context) (*Client, error) {
 
 // Provider builds the inferred Pulumi provider.
 func Provider() (p.Provider, error) {
-	return buildProvider()
+	provider, err := buildProvider()
+	if err != nil {
+		return p.Provider{}, err
+	}
+	provider.Check = preserveOverrideUnknowns(provider.Check)
+	return provider, nil
 }
 
 func buildProvider() (p.Provider, error) {
@@ -106,6 +111,7 @@ func buildProvider() (p.Provider, error) {
 			infer.Resource(&WorkspaceSettings{}),
 			infer.Resource(&WorkspaceUserRole{}),
 			infer.Resource(&SsoSync{}),
+			infer.Resource(&ServiceAccountTimeoutOverride{}),
 		).
 		Build()
 }

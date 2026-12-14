@@ -45,6 +45,11 @@ export type Script = import("./script").Script;
 export const Script: typeof import("./script").Script = null as any;
 utilities.lazyLoad(exports, ["Script"], () => require("./script"));
 
+export { ServiceAccountTimeoutOverrideArgs } from "./serviceAccountTimeoutOverride";
+export type ServiceAccountTimeoutOverride = import("./serviceAccountTimeoutOverride").ServiceAccountTimeoutOverride;
+export const ServiceAccountTimeoutOverride: typeof import("./serviceAccountTimeoutOverride").ServiceAccountTimeoutOverride = null as any;
+utilities.lazyLoad(exports, ["ServiceAccountTimeoutOverride"], () => require("./serviceAccountTimeoutOverride"));
+
 export { SsoSyncArgs } from "./ssoSync";
 export type SsoSync = import("./ssoSync").SsoSync;
 export const SsoSync: typeof import("./ssoSync").SsoSync = null as any;
@@ -86,6 +91,8 @@ const _module = {
                 return new Schedule(name, <any>undefined, { urn })
             case "adaptive:index:Script":
                 return new Script(name, <any>undefined, { urn })
+            case "adaptive:index:ServiceAccountTimeoutOverride":
+                return new ServiceAccountTimeoutOverride(name, <any>undefined, { urn })
             case "adaptive:index:SsoSync":
                 return new SsoSync(name, <any>undefined, { urn })
             case "adaptive:index:WorkspaceSettings":

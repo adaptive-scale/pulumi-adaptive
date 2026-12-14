@@ -35,6 +35,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Schedule{}
 	case "adaptive:index:Script":
 		r = &Script{}
+	case "adaptive:index:ServiceAccountTimeoutOverride":
+		r = &ServiceAccountTimeoutOverride{}
 	case "adaptive:index:SsoSync":
 		r = &SsoSync{}
 	case "adaptive:index:WorkspaceSettings":

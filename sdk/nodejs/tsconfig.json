@@ -28,6 +28,7 @@
         "resource.ts",
         "schedule.ts",
         "script.ts",
+        "serviceAccountTimeoutOverride.ts",
         "ssoSync.ts",
         "types/index.ts",
         "types/input.ts",

@@ -1772,6 +1772,79 @@
         "endpoint"
       ]
     },
+    "adaptive:index:ServiceAccountTimeoutOverride": {
+      "description": "Manages a single service account timeout override. Import by the Adaptive override ID. A conflicting override is not automatically adopted.",
+      "properties": {
+        "endpointId": {
+          "type": "string",
+          "description": "ID of an existing endpoint. Omitted or blank applies to all endpoints. Changing scope replaces the override.",
+          "replaceOnChanges": true
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Optional RFC3339 expiry. Omit it to clear the expiry. Adaptive requires a future expiry when writing, but expired overrides can still be read and imported."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Required reason for the override."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "ID of an existing workspace user or team. Changing it replaces the override.",
+          "replaceOnChanges": true
+        },
+        "subjectType": {
+          "type": "string",
+          "description": "The kind of existing subject: user or team. Changing it replaces the override.",
+          "replaceOnChanges": true
+        },
+        "timeout": {
+          "type": "string",
+          "description": "Timeout from 10m through 365d, expressed as a Go duration or whole days (for example, 90m or 2d)."
+        }
+      },
+      "required": [
+        "subjectType",
+        "subjectId",
+        "timeout",
+        "reason"
+      ],
+      "inputProperties": {
+        "endpointId": {
+          "type": "string",
+          "description": "ID of an existing endpoint. Omitted or blank applies to all endpoints. Changing scope replaces the override.",
+          "replaceOnChanges": true
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Optional RFC3339 expiry. Omit it to clear the expiry. Adaptive requires a future expiry when writing, but expired overrides can still be read and imported."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Required reason for the override."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "ID of an existing workspace user or team. Changing it replaces the override.",
+          "replaceOnChanges": true
+        },
+        "subjectType": {
+          "type": "string",
+          "description": "The kind of existing subject: user or team. Changing it replaces the override.",
+          "replaceOnChanges": true
+        },
+        "timeout": {
+          "type": "string",
+          "description": "Timeout from 10m through 365d, expressed as a Go duration or whole days (for example, 90m or 2d)."
+        }
+      },
+      "requiredInputs": [
+        "subjectType",
+        "subjectId",
+        "timeout",
+        "reason"
+      ]
+    },
     "adaptive:index:SsoSync": {
       "properties": {
         "autoSyncEnabled": {
