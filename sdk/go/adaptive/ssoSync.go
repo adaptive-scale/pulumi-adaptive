@@ -15,7 +15,7 @@ import (
 type SsoSync struct {
 	pulumi.CustomResourceState
 
-	// Whether automatic sync is enabled for this provider. Unset leaves it untouched.
+	// Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.
 	AutoSyncEnabled pulumi.BoolPtrOutput `pulumi:"autoSyncEnabled"`
 	// Map of synced group id to group name.
 	GroupNames pulumi.StringMapOutput `pulumi:"groupNames"`
@@ -25,11 +25,11 @@ type SsoSync struct {
 	LoginEnabled pulumi.BoolPtrOutput `pulumi:"loginEnabled"`
 	// Id of the SSO integration (resource) whose group sync is managed (google, azureactivedirectory, jumpcloud or onelogin). Changing it replaces the resource.
 	ProviderId pulumi.StringOutput `pulumi:"providerId"`
-	// The IdP type of the provider (e.g. okta).
+	// The IdP type of the provider (e.g. google).
 	ProviderType pulumi.StringPtrOutput `pulumi:"providerType"`
 	// Whether roles are synced from the IdP. Unset leaves it untouched.
 	RoleSyncEnabled pulumi.BoolPtrOutput `pulumi:"roleSyncEnabled"`
-	// Trigger a sync after applying (default true).
+	// Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.
 	SyncOnApply pulumi.BoolPtrOutput `pulumi:"syncOnApply"`
 }
 
@@ -80,7 +80,7 @@ func (SsoSyncState) ElementType() reflect.Type {
 }
 
 type ssoSyncArgs struct {
-	// Whether automatic sync is enabled for this provider. Unset leaves it untouched.
+	// Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.
 	AutoSyncEnabled *bool `pulumi:"autoSyncEnabled"`
 	// IdP group ids included in SSO sync. Order does not matter. When set, the list replaces and manages the persisted selection, including an explicit empty list. Unset leaves the selection untouched and unmanaged. An empty persisted selection makes auto sync fall back to its legacy behaviour; it does not disable synchronization. Supported provider types: google, azureactivedirectory, jumpcloud, onelogin; okta and LDAP are rejected by the server.
 	Groups []string `pulumi:"groups"`
@@ -90,13 +90,13 @@ type ssoSyncArgs struct {
 	ProviderId string `pulumi:"providerId"`
 	// Whether roles are synced from the IdP. Unset leaves it untouched.
 	RoleSyncEnabled *bool `pulumi:"roleSyncEnabled"`
-	// Trigger a sync after applying (default true).
+	// Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.
 	SyncOnApply *bool `pulumi:"syncOnApply"`
 }
 
 // The set of arguments for constructing a SsoSync resource.
 type SsoSyncArgs struct {
-	// Whether automatic sync is enabled for this provider. Unset leaves it untouched.
+	// Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.
 	AutoSyncEnabled pulumi.BoolPtrInput
 	// IdP group ids included in SSO sync. Order does not matter. When set, the list replaces and manages the persisted selection, including an explicit empty list. Unset leaves the selection untouched and unmanaged. An empty persisted selection makes auto sync fall back to its legacy behaviour; it does not disable synchronization. Supported provider types: google, azureactivedirectory, jumpcloud, onelogin; okta and LDAP are rejected by the server.
 	Groups pulumi.StringArrayInput
@@ -106,7 +106,7 @@ type SsoSyncArgs struct {
 	ProviderId pulumi.StringInput
 	// Whether roles are synced from the IdP. Unset leaves it untouched.
 	RoleSyncEnabled pulumi.BoolPtrInput
-	// Trigger a sync after applying (default true).
+	// Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.
 	SyncOnApply pulumi.BoolPtrInput
 }
 
@@ -197,7 +197,7 @@ func (o SsoSyncOutput) ToSsoSyncOutputWithContext(ctx context.Context) SsoSyncOu
 	return o
 }
 
-// Whether automatic sync is enabled for this provider. Unset leaves it untouched.
+// Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.
 func (o SsoSyncOutput) AutoSyncEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SsoSync) pulumi.BoolPtrOutput { return v.AutoSyncEnabled }).(pulumi.BoolPtrOutput)
 }
@@ -222,7 +222,7 @@ func (o SsoSyncOutput) ProviderId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SsoSync) pulumi.StringOutput { return v.ProviderId }).(pulumi.StringOutput)
 }
 
-// The IdP type of the provider (e.g. okta).
+// The IdP type of the provider (e.g. google).
 func (o SsoSyncOutput) ProviderType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SsoSync) pulumi.StringPtrOutput { return v.ProviderType }).(pulumi.StringPtrOutput)
 }
@@ -232,7 +232,7 @@ func (o SsoSyncOutput) RoleSyncEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SsoSync) pulumi.BoolPtrOutput { return v.RoleSyncEnabled }).(pulumi.BoolPtrOutput)
 }
 
-// Trigger a sync after applying (default true).
+// Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.
 func (o SsoSyncOutput) SyncOnApply() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SsoSync) pulumi.BoolPtrOutput { return v.SyncOnApply }).(pulumi.BoolPtrOutput)
 }

@@ -79,7 +79,9 @@ func (f *fakeWorkspace) handler(w http.ResponseWriter, r *http.Request) {
 		write(s)
 	case strings.Contains(path, "/terraform/sso-sync/update/"):
 		id := path[strings.LastIndex(path, "/")+1:]
-		var req SsoSyncUpdateRequest
+		// The API treats an omitted syncNow as true. A false value must
+		// reach the wire to avoid a one-time sync with selected groups.
+		req := SsoSyncUpdateRequest{SyncNow: true}
 		_ = json.NewDecoder(r.Body).Decode(&req)
 		s := f.sso[id]
 		if s == nil {
@@ -423,6 +425,64 @@ func TestSsoSyncLifecycle(t *testing.T) {
 	}
 	if len(f.deleted) != 1 || f.deleted[0] != "okta-1" {
 		t.Fatalf("delete endpoint not called: %v", f.deleted)
+	}
+}
+
+func TestGoogleSyncScheduleAndApplyAreIndependent(t *testing.T) {
+	srv, f := newWorkspaceServer(t)
+	const providerID = "google-1"
+	f.sso[providerID] = &SsoSyncReadResponse{ProviderID: providerID, ProviderType: "google"}
+	initial := property.NewMap(map[string]property.Value{
+		"providerId": property.New(providerID), "groups": strList("engineering"),
+		"loginEnabled": property.New(true), "autoSyncEnabled": property.New(true),
+		"roleSyncEnabled": property.New(true),
+	})
+	id, state := create(t, srv, ssoTok, initial)
+
+	settings := property.NewMap(map[string]property.Value{
+		"ssoSyncEnabled": property.New(false), "removeSsoDeletedUsersFromEndpoints": property.New(true),
+	})
+	wsID, wsState := create(t, srv, wsTok, settings)
+	if f.settings["ssoSyncEnabled"] != false || f.settings["removeSsoDeletedUsersFromEndpoints"] != true {
+		t.Fatal("workspace sync and endpoint cleanup settings were not sent")
+	}
+	if _, _, changed := cycle(t, srv, wsTok, wsID, settings, wsState); changed || !f.sso[id].AutoSyncEnabled {
+		t.Fatal("workspace settings must refresh independently of the Google schedule")
+	}
+
+	paused := property.NewMap(map[string]property.Value{
+		"providerId": property.New(providerID), "groups": strList("engineering"),
+		"loginEnabled": property.New(true), "autoSyncEnabled": property.New(false),
+		"syncOnApply": property.New(false),
+	})
+	updated, err := srv.Update(p.UpdateRequest{ID: id, Urn: urnFor(ssoTok), State: state, Inputs: paused})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := f.lastSsoBody
+	if body.SyncNow || body.AutoSyncEnabled == nil || *body.AutoSyncEnabled || body.RoleSyncEnabled != nil {
+		t.Fatalf("unexpected pause request: %+v", body)
+	}
+	if body.Groups == nil || len(*body.Groups) != 1 || (*body.Groups)[0] != "engineering" ||
+		!f.sso[id].LoginEnabled || !f.sso[id].RoleSyncEnabled {
+		t.Fatal("pausing sync changed login, roles or the group selection")
+	}
+	_, state, changed := cycle(t, srv, ssoTok, id, paused, updated.Properties)
+	if changed {
+		t.Fatal("paused Google sync drifted on refresh")
+	}
+
+	// Omitting syncOnApply keeps the existing one-time sync default even
+	// while scheduled sync stays off. Role sync is a separate setting.
+	manual := property.NewMap(map[string]property.Value{
+		"providerId": property.New(providerID), "groups": strList("engineering"),
+		"autoSyncEnabled": property.New(false), "roleSyncEnabled": property.New(false),
+	})
+	if _, err := srv.Update(p.UpdateRequest{ID: id, Urn: urnFor(ssoTok), State: state, Inputs: manual}); err != nil {
+		t.Fatal(err)
+	}
+	if !f.lastSsoBody.SyncNow || f.sso[id].AutoSyncEnabled || f.sso[id].RoleSyncEnabled || !f.sso[id].LoginEnabled {
+		t.Fatal("one-time sync must preserve the disabled schedule and apply the requested role setting")
 	}
 }
 

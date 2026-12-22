@@ -252,6 +252,26 @@ google = adaptive.Resource("google-sso",
 The `serviceAccount` input is shared with other integration types, so it is
 secret-typed for all of them; its wire key and meaning remain integration-specific.
 
+To pause scheduled sync and avoid a one-time sync during deployment, set both
+options to false on the provider's `SsoSync` resource. This example keeps Google
+sign-in enabled and retains the selected group.
+
+```python
+adaptive.SsoSync("google-sync",
+    provider_id=google.id,
+    login_enabled=True,
+    groups=["REPLACE_WITH_GOOGLE_GROUP_ID"],
+    auto_sync_enabled=False,
+    sync_on_apply=False)
+```
+
+`auto_sync_enabled` controls the schedule. The legacy workspace setting
+`WorkspaceSettings.sso_sync_enabled` does not stop Google directory sync.
+With nonempty `groups`, Pulumi requests a one-time sync on create or update
+unless `sync_on_apply=False`. Administrators can still run a manual sync.
+Omitting `role_sync_enabled` preserves the provider's role setting. If role
+sync remains enabled, a manual sync can still update Google-managed roles.
+
 ## Secrets
 
 See the [secret management guide](docs/secret-management.md) for the input-intent

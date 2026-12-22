@@ -100,7 +100,7 @@ export class WorkspaceSettings extends pulumi.CustomResource {
      */
     declare public readonly sessionTimeout: pulumi.Output<string | undefined>;
     /**
-     * Whether automatic SSO user/group sync is enabled.
+     * Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
      */
     declare public readonly ssoSyncEnabled: pulumi.Output<boolean | undefined>;
     /**
@@ -243,7 +243,7 @@ export interface WorkspaceSettingsArgs {
      */
     sessionTimeout?: pulumi.Input<string>;
     /**
-     * Whether automatic SSO user/group sync is enabled.
+     * Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
      */
     ssoSyncEnabled?: pulumi.Input<boolean>;
     /**

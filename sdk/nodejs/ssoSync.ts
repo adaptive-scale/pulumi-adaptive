@@ -32,7 +32,7 @@ export class SsoSync extends pulumi.CustomResource {
     }
 
     /**
-     * Whether automatic sync is enabled for this provider. Unset leaves it untouched.
+     * Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.
      */
     declare public readonly autoSyncEnabled: pulumi.Output<boolean | undefined>;
     /**
@@ -52,7 +52,7 @@ export class SsoSync extends pulumi.CustomResource {
      */
     declare public readonly providerId: pulumi.Output<string>;
     /**
-     * The IdP type of the provider (e.g. okta).
+     * The IdP type of the provider (e.g. google).
      */
     declare public /*out*/ readonly providerType: pulumi.Output<string | undefined>;
     /**
@@ -60,7 +60,7 @@ export class SsoSync extends pulumi.CustomResource {
      */
     declare public readonly roleSyncEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Trigger a sync after applying (default true).
+     * Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.
      */
     declare public readonly syncOnApply: pulumi.Output<boolean | undefined>;
 
@@ -108,7 +108,7 @@ export class SsoSync extends pulumi.CustomResource {
  */
 export interface SsoSyncArgs {
     /**
-     * Whether automatic sync is enabled for this provider. Unset leaves it untouched.
+     * Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.
      */
     autoSyncEnabled?: pulumi.Input<boolean>;
     /**
@@ -128,7 +128,7 @@ export interface SsoSyncArgs {
      */
     roleSyncEnabled?: pulumi.Input<boolean>;
     /**
-     * Trigger a sync after applying (default true).
+     * Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.
      */
     syncOnApply?: pulumi.Input<boolean>;
 }

@@ -57,7 +57,7 @@ func (s *WorkspaceSettingsArgs) Annotate(a infer.Annotator) {
 	a.Describe(&s.PendingRequestExpiry, "How long a pending access request lives before it expires (e.g. 24h). Set to an empty string to clear.")
 	a.Describe(&s.Timezone, "Workspace IANA timezone. Set to an empty string to use the server zone.")
 	a.Describe(&s.ExpirationNotificationsEnabled, "Whether access-expiration notifications are sent.")
-	a.Describe(&s.SsoSyncEnabled, "Whether automatic SSO user/group sync is enabled.")
+	a.Describe(&s.SsoSyncEnabled, "Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.")
 	a.Describe(&s.SsoSyncInterval, "Interval of the automatic SSO sync.")
 	a.Describe(&s.RemoveSsoDeletedUsersFromEndpoints, "Whether users deleted at the IdP are removed from endpoints.")
 	a.Describe(&s.DefaultChatProviderId, "Id of the default Slack/Teams integration. Set to an empty string to clear.")
@@ -342,14 +342,14 @@ type SsoSyncState struct {
 func (s *SsoSyncArgs) Annotate(a infer.Annotator) {
 	a.Describe(&s.ProviderId, "Id of the SSO integration (resource) whose group sync is managed (google, azureactivedirectory, jumpcloud or onelogin). Changing it replaces the resource.")
 	a.Describe(&s.LoginEnabled, "Whether login through this SSO provider is enabled. Unset leaves it untouched.")
-	a.Describe(&s.AutoSyncEnabled, "Whether automatic sync is enabled for this provider. Unset leaves it untouched.")
+	a.Describe(&s.AutoSyncEnabled, "Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged.")
 	a.Describe(&s.RoleSyncEnabled, "Whether roles are synced from the IdP. Unset leaves it untouched.")
 	a.Describe(&s.Groups, "IdP group ids included in SSO sync. Order does not matter. When set, the list replaces and manages the persisted selection, including an explicit empty list. Unset leaves the selection untouched and unmanaged. An empty persisted selection makes auto sync fall back to its legacy behaviour; it does not disable synchronization. Supported provider types: google, azureactivedirectory, jumpcloud, onelogin; okta and LDAP are rejected by the server.")
-	a.Describe(&s.SyncOnApply, "Trigger a sync after applying (default true).")
+	a.Describe(&s.SyncOnApply, "Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync.")
 }
 
 func (s *SsoSyncState) Annotate(a infer.Annotator) {
-	a.Describe(&s.ProviderType, "The IdP type of the provider (e.g. okta).")
+	a.Describe(&s.ProviderType, "The IdP type of the provider (e.g. google).")
 	a.Describe(&s.GroupNames, "Map of synced group id to group name.")
 }
 

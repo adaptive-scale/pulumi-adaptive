@@ -1849,7 +1849,7 @@
       "properties": {
         "autoSyncEnabled": {
           "type": "boolean",
-          "description": "Whether automatic sync is enabled for this provider. Unset leaves it untouched."
+          "description": "Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged."
         },
         "groupNames": {
           "type": "object",
@@ -1876,7 +1876,7 @@
         },
         "providerType": {
           "type": "string",
-          "description": "The IdP type of the provider (e.g. okta)."
+          "description": "The IdP type of the provider (e.g. google)."
         },
         "roleSyncEnabled": {
           "type": "boolean",
@@ -1884,7 +1884,7 @@
         },
         "syncOnApply": {
           "type": "boolean",
-          "description": "Trigger a sync after applying (default true)."
+          "description": "Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync."
         }
       },
       "required": [
@@ -1893,7 +1893,7 @@
       "inputProperties": {
         "autoSyncEnabled": {
           "type": "boolean",
-          "description": "Whether automatic sync is enabled for this provider. Unset leaves it untouched."
+          "description": "Enable scheduled sync for this provider. Scheduling requires login to be enabled. Manual runs and syncs requested during deployment are independent. Unset leaves this setting unchanged."
         },
         "groups": {
           "type": "array",
@@ -1917,7 +1917,7 @@
         },
         "syncOnApply": {
           "type": "boolean",
-          "description": "Trigger a sync after applying (default true)."
+          "description": "Start a one-time sync when creating or updating this resource with a nonempty group selection. Defaults to true even when scheduled sync is disabled. Set false to save the selection without starting a sync."
         }
       },
       "requiredInputs": [
@@ -1996,7 +1996,7 @@
         },
         "ssoSyncEnabled": {
           "type": "boolean",
-          "description": "Whether automatic SSO user/group sync is enabled."
+          "description": "Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync."
         },
         "ssoSyncInterval": {
           "type": "string",
@@ -2078,7 +2078,7 @@
         },
         "ssoSyncEnabled": {
           "type": "boolean",
-          "description": "Whether automatic SSO user/group sync is enabled."
+          "description": "Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync."
         },
         "ssoSyncInterval": {
           "type": "string",

@@ -59,7 +59,7 @@ class WorkspaceSettingsArgs:
         :param pulumi.Input[_builtins.bool] remove_sso_deleted_users_from_endpoints: Whether users deleted at the IdP are removed from endpoints.
         :param pulumi.Input[_builtins.bool] require_comments_on_access_requests: Whether access requests must include a comment.
         :param pulumi.Input[_builtins.str] session_timeout: Web session timeout.
-        :param pulumi.Input[_builtins.bool] sso_sync_enabled: Whether automatic SSO user/group sync is enabled.
+        :param pulumi.Input[_builtins.bool] sso_sync_enabled: Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
         :param pulumi.Input[_builtins.str] sso_sync_interval: Interval of the automatic SSO sync.
         :param pulumi.Input[_builtins.str] timezone: Workspace IANA timezone. Set to an empty string to use the server zone.
         """
@@ -312,7 +312,7 @@ class WorkspaceSettingsArgs:
     @pulumi.getter(name="ssoSyncEnabled")
     def sso_sync_enabled(self) -> Optional[pulumi.Input[_builtins.bool]]:
         """
-        Whether automatic SSO user/group sync is enabled.
+        Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
         """
         return pulumi.get(self, "sso_sync_enabled")
 
@@ -394,7 +394,7 @@ class WorkspaceSettings(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] remove_sso_deleted_users_from_endpoints: Whether users deleted at the IdP are removed from endpoints.
         :param pulumi.Input[_builtins.bool] require_comments_on_access_requests: Whether access requests must include a comment.
         :param pulumi.Input[_builtins.str] session_timeout: Web session timeout.
-        :param pulumi.Input[_builtins.bool] sso_sync_enabled: Whether automatic SSO user/group sync is enabled.
+        :param pulumi.Input[_builtins.bool] sso_sync_enabled: Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
         :param pulumi.Input[_builtins.str] sso_sync_interval: Interval of the automatic SSO sync.
         :param pulumi.Input[_builtins.str] timezone: Workspace IANA timezone. Set to an empty string to use the server zone.
         """
@@ -655,7 +655,7 @@ class WorkspaceSettings(pulumi.CustomResource):
     @pulumi.getter(name="ssoSyncEnabled")
     def sso_sync_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether automatic SSO user/group sync is enabled.
+        Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
         """
         return pulumi.get(self, "sso_sync_enabled")
 

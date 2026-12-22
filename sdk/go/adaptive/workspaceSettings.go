@@ -48,7 +48,7 @@ type WorkspaceSettings struct {
 	RequireCommentsOnAccessRequests pulumi.BoolPtrOutput `pulumi:"requireCommentsOnAccessRequests"`
 	// Web session timeout.
 	SessionTimeout pulumi.StringPtrOutput `pulumi:"sessionTimeout"`
-	// Whether automatic SSO user/group sync is enabled.
+	// Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
 	SsoSyncEnabled pulumi.BoolPtrOutput `pulumi:"ssoSyncEnabled"`
 	// Interval of the automatic SSO sync.
 	SsoSyncInterval pulumi.StringPtrOutput `pulumi:"ssoSyncInterval"`
@@ -130,7 +130,7 @@ type workspaceSettingsArgs struct {
 	RequireCommentsOnAccessRequests *bool `pulumi:"requireCommentsOnAccessRequests"`
 	// Web session timeout.
 	SessionTimeout *string `pulumi:"sessionTimeout"`
-	// Whether automatic SSO user/group sync is enabled.
+	// Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
 	SsoSyncEnabled *bool `pulumi:"ssoSyncEnabled"`
 	// Interval of the automatic SSO sync.
 	SsoSyncInterval *string `pulumi:"ssoSyncInterval"`
@@ -174,7 +174,7 @@ type WorkspaceSettingsArgs struct {
 	RequireCommentsOnAccessRequests pulumi.BoolPtrInput
 	// Web session timeout.
 	SessionTimeout pulumi.StringPtrInput
-	// Whether automatic SSO user/group sync is enabled.
+	// Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
 	SsoSyncEnabled pulumi.BoolPtrInput
 	// Interval of the automatic SSO sync.
 	SsoSyncInterval pulumi.StringPtrInput
@@ -354,7 +354,7 @@ func (o WorkspaceSettingsOutput) SessionTimeout() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceSettings) pulumi.StringPtrOutput { return v.SessionTimeout }).(pulumi.StringPtrOutput)
 }
 
-// Whether automatic SSO user/group sync is enabled.
+// Legacy workspace sync setting. Use the SsoSync resource for each provider to control scheduled directory sync.
 func (o WorkspaceSettingsOutput) SsoSyncEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *WorkspaceSettings) pulumi.BoolPtrOutput { return v.SsoSyncEnabled }).(pulumi.BoolPtrOutput)
 }
